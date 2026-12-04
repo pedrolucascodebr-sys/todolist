@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Minha Lista de Tarefas</title>
+</head>
+<body>
+
+    <h1>Minha Lista de Tarefas</h1>
+
+    <h2>Nova tarefa</h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Cadastrar tarefa</button>
+
+    </form>
+
+    <hr>
+
+    <h2>Minhas tarefas</h2>
+
+    {% for tarefa in tarefas %}
+
+        <h3>{{ tarefa.titulo }}</h3>
+
+        <p>{{ tarefa.descricao }}</p>
+
+        <p>Prazo: {{ tarefa.prazo|default:"Não definido" }}</p>
+
+    {% empty %}
+
+        <p>Nenhuma tarefa cadastrada.</p>
+
+    {% endfor %}
+
+</body>
+</html>
